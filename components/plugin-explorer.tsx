@@ -1,7 +1,6 @@
 'use client';
 
 import { useMemo, useState } from 'react';
-import Link from 'next/link';
 import { CATEGORIES, type Plugin } from '@/lib/types';
 import { CompatibilityBadge } from '@/components/compatibility-badge';
 import { daysAgo, formatNumber, sortPlugins } from '@/lib/utils';
@@ -40,14 +39,14 @@ export function PluginExplorer({ plugins, defaultSort = 'score', defaultCategory
       <div className="explorer-table">
         <div className="explorer-head" aria-hidden="true"><span># / Plugin</span><span>Category</span><span>Score</span><span>7d</span><span>30d</span><span>Stars</span><span>Updated</span><span>Status</span></div>
         {filtered.map((plugin, index) => (
-          <Link className="explorer-row" href={`/plugin/${plugin.slug}`} key={plugin.id}>
+          <a className="explorer-row" href={plugin.url} key={plugin.id} target="_blank" rel="noreferrer" aria-label={`Open ${plugin.fullName} on GitHub`}>
             <span className="plugin-identity"><b>{String(index + 1).padStart(2, '0')}</b><span><strong>{plugin.name}</strong><small>{plugin.fullName}</small><em>{plugin.description}</em></span></span>
             <span><i className="category-dot" />{plugin.category}</span>
             <strong className="table-score">{plugin.harnessScore}</strong>
             <span className="positive">+{plugin.growth7d.toFixed(1)}%</span><span>+{plugin.growth30d.toFixed(1)}%</span>
             <span>★ {formatNumber(plugin.stars)}</span><span>{daysAgo(plugin.pushedAt)}</span>
             <CompatibilityBadge status={plugin.compatibilityStatus} compact />
-          </Link>
+          </a>
         ))}
         {filtered.length === 0 && <div className="empty-state"><strong>No plugins match those filters.</strong><p>Try a broader search or reset one of the filters.</p></div>}
       </div>
