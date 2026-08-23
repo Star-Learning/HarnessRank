@@ -112,6 +112,7 @@ export const demoPlugins: Plugin[] = seeds.map((seed, index) => {
     category: seed.category,
     url: `https://github.com/${seed.fullName}`,
     stars: seed.stars,
+    starHistory: [],
     forks: seed.forks,
     openIssues: seed.openIssues,
     language: seed.language,

@@ -5,6 +5,7 @@ import type { Plugin } from '@/lib/types';
 import { daysAgo, formatNumber, sortPlugins } from '@/lib/utils';
 import { useLanguage } from '@/components/language-provider';
 import { categoryLabel } from '@/lib/i18n';
+import { TrendSparkline } from '@/components/trend-sparkline';
 
 const views = [
   { id: 'stars', zh: 'GitHub Stars', en: 'GitHub Stars' },
@@ -14,6 +15,7 @@ const views = [
 
 export function HomeLeaderboard({ plugins }: { plugins: Plugin[] }) {
   const [view, setView] = useState<(typeof views)[number]['id']>('stars');
+  const [trendRange, setTrendRange] = useState<24 | 168>(168);
   const { language } = useLanguage();
   const ranked = useMemo(() => sortPlugins(plugins, view), [plugins, view]);
 
@@ -33,12 +35,18 @@ export function HomeLeaderboard({ plugins }: { plugins: Plugin[] }) {
             </button>
           ))}
         </div>
-        <span className="board-count"><i /> {ranked.length} {language === 'zh' ? '个仓库' : 'repositories'}</span>
+        <div className="board-toolbar-meta">
+          <span className="trend-range" aria-label={language === 'zh' ? '趋势时间范围' : 'Trend range'}>
+            <button className={trendRange === 24 ? 'active' : ''} onClick={() => setTrendRange(24)} type="button">24H</button>
+            <button className={trendRange === 168 ? 'active' : ''} onClick={() => setTrendRange(168)} type="button">7D</button>
+          </span>
+          <span className="board-count"><i /> {ranked.length} {language === 'zh' ? '个仓库' : 'repositories'}</span>
+        </div>
       </div>
 
       <div className="home-board-table">
         <div className="home-board-head" aria-hidden="true">
-          <span>{language === 'zh' ? '排名 / 仓库' : 'Rank / Repository'}</span><span>{language === 'zh' ? '类别' : 'Category'}</span><span>{language === 'zh' ? '评分' : 'Score'}</span><span>{language === 'zh' ? '热度' : 'Momentum'}</span><span>Stars</span><span>{language === 'zh' ? '更新' : 'Updated'}</span><span>GitHub</span>
+          <span>{language === 'zh' ? '排名 / 仓库' : 'Rank / Repository'}</span><span>{language === 'zh' ? '类别' : 'Category'}</span><span>{language === 'zh' ? '评分' : 'Score'}</span><span>{language === 'zh' ? 'Star 趋势' : 'Star trend'}</span><span>Stars</span><span>{language === 'zh' ? '更新' : 'Updated'}</span><span>GitHub</span>
         </div>
         <div className="home-board-rows" key={view}>
           {ranked.map((plugin, index) => (
@@ -57,7 +65,7 @@ export function HomeLeaderboard({ plugins }: { plugins: Plugin[] }) {
               </span>
               <span className="board-category"><i />{categoryLabel(plugin.category, language)}</span>
               <strong className="board-score">{plugin.harnessScore}</strong>
-              <span className="board-momentum"><i style={{ width: `${Math.max(12, plugin.momentumScore)}%` }} /><b>{plugin.momentumScore}</b></span>
+              <span className="board-trend"><TrendSparkline history={plugin.starHistory} range={trendRange} /></span>
               <span className="board-stars">★ {formatNumber(plugin.stars)}</span>
               <span className="board-updated">{daysAgo(plugin.pushedAt, language)}</span>
               <span className="board-github">{language === 'zh' ? '打开' : 'Open'} <b aria-hidden="true">↗</b></span>

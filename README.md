@@ -16,6 +16,7 @@ HarnessRank is an open-source discovery and intelligence platform for the DeepSe
 - Anonymous plugin submission with GitHub validation and pending review
 - Responsive interface with persistent light and dark themes
 - Scheduled GitHub Actions for data synchronization and ranking updates
+- Real 24-hour and 7-day star sparklines backed by hourly snapshots
 
 ## Screenshot
 
@@ -81,8 +82,9 @@ Never expose the Supabase service role key or DeepSeek API key to client code.
 
 1. Create a Supabase project.
 2. Open the SQL editor and run [`supabase/migrations/202608230001_initial.sql`](supabase/migrations/202608230001_initial.sql).
-3. Copy the project URL, anon key, and service role key into `.env.local`.
-4. Run `npm run crawl` to populate the first repositories and plugins.
+3. Run [`supabase/migrations/202608240001_hourly_snapshots.sql`](supabase/migrations/202608240001_hourly_snapshots.sql) to enable hourly trend history.
+4. Copy the project URL, anon key, and service role key into `.env.local`.
+5. Run `npm run crawl` and `npm run snapshot` to populate the first repositories and trend point.
 
 The migration creates repositories, plugins, daily snapshots, compatibility checks, AI summaries, and pending submissions. Public tables use row-level security; scheduled jobs write with the service role.
 
@@ -103,7 +105,7 @@ npm run snapshot
 npm run ranking
 ```
 
-Run snapshots daily before recalculating rankings. The ranking job selects historical star counts at or before 7 and 30 days, updates normalized growth rates, and recalculates both public scores.
+The sync workflow stores a snapshot every hour before recalculating rankings. The interface uses these real observations for its 24-hour and 7-day sparklines; it never fabricates missing history. Two completed hourly runs are required before the first line appears. The ranking job still selects historical star counts at or before 7 and 30 days for its normalized growth rates.
 
 Harness Score weights:
 
@@ -127,10 +129,10 @@ Only plugins without a summary, or whose README SHA changed, are sent to DeepSee
 
 ## Scheduled updates
 
-- `.github/workflows/sync-github.yml` crawls GitHub every six hours.
-- `.github/workflows/daily-ranking.yml` saves snapshots, recalculates rankings, and refreshes changed summaries daily.
+- `.github/workflows/sync-github.yml` crawls GitHub, saves a snapshot, and recalculates rankings at minute 17 of every hour.
+- `.github/workflows/daily-ranking.yml` refreshes changed AI summaries daily.
 
-Add the Supabase and DeepSeek values as repository secrets. GitHub provides `GITHUB_TOKEN` automatically to Actions.
+For a Cloudflare deployment, keep the scheduler in GitHub Actions and let the Cloudflare application read the resulting Supabase records. Add `NEXT_PUBLIC_SUPABASE_URL` and `SUPABASE_SERVICE_ROLE_KEY` as GitHub repository secrets. Add `NEXT_PUBLIC_SUPABASE_URL` and `NEXT_PUBLIC_SUPABASE_ANON_KEY` to the Cloudflare application's variables, then redeploy. GitHub provides `GITHUB_TOKEN` automatically to Actions. Scheduled Actions may start a few minutes after the exact cron minute during busy periods.
 
 ## Deployment
 

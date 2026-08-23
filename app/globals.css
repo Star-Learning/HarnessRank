@@ -417,3 +417,57 @@ h1 em { color:#3f7d5e; }
   .board-stars { display:none; }.board-github { font-size:0; }.board-github b { width:34px; height:34px; font-size:17px; }
   .site-footer { padding-inline:18px; }
 }
+
+/* DeepSeek Harness ecosystem hero + real repository trends */
+.home-board-intro { min-height:220px; padding-block:28px; }
+.board-title-block { min-width:0; }
+.board-kicker { margin-bottom:12px; }
+.ecosystem-wordmark { position:relative; min-height:108px; overflow:hidden; display:flex; align-items:center; padding:18px 24px; border:1px solid #dce6dc; border-radius:20px; background:linear-gradient(125deg,rgba(255,255,255,.96),rgba(238,247,232,.82)); box-shadow:0 18px 55px rgba(42,66,48,.07); isolation:isolate; }
+.ecosystem-wordmark::before { content:''; position:absolute; inset:0; z-index:-2; background:linear-gradient(90deg,transparent 0 49.7%,rgba(61,103,71,.055) 50%,transparent 50.3%),linear-gradient(0deg,transparent 0 49.7%,rgba(61,103,71,.05) 50%,transparent 50.3%); background-size:34px 34px; }
+.ecosystem-wordmark::after { content:''; position:absolute; inset:-50% auto -50% -25%; z-index:-1; width:48%; background:linear-gradient(90deg,transparent,rgba(177,232,111,.18),transparent); transform:skewX(-16deg); animation:ecosystem-glow 5.2s ease-in-out infinite; }
+.ecosystem-wordmark h1 { position:relative; z-index:2; margin:0; display:flex; flex-direction:column; line-height:.9; }
+.ecosystem-wordmark h1 span { color:#1f2b23; font-size:clamp(28px,3vw,44px); font-weight:720; letter-spacing:-.055em; }
+.ecosystem-wordmark h1 strong { width:max-content; margin-top:8px; padding:5px 10px 6px; border-radius:8px; background:#26372b; color:#c9f28d; font:720 clamp(16px,1.7vw,23px)/1 var(--font-geist-mono); letter-spacing:.12em; text-transform:uppercase; }
+.ecosystem-scan { position:absolute; inset:0 auto 0 -2px; width:2px; background:linear-gradient(transparent,#83c879,transparent); box-shadow:0 0 20px rgba(107,186,108,.55); opacity:.7; animation:ecosystem-scan 4.8s linear infinite; }
+.ecosystem-dots { position:absolute; top:18px; right:22px; width:102px; display:grid; grid-template-columns:repeat(6,1fr); gap:9px; }
+.ecosystem-dots i { width:4px; height:4px; border-radius:50%; background:#a7b6aa; animation:ecosystem-dot 2.4s ease-in-out infinite; }
+.ecosystem-dots i:nth-child(3n) { background:#74bc7b; animation-delay:.4s; }.ecosystem-dots i:nth-child(4n) { animation-delay:.9s; }.ecosystem-dots i:nth-child(5n) { animation-delay:1.3s; }
+.ecosystem-bars { position:absolute; right:22px; bottom:18px; height:34px; display:flex; align-items:flex-end; gap:4px; }
+.ecosystem-bars i { width:4px; height:35%; border-radius:3px; background:#7eba80; transform-origin:bottom; animation:ecosystem-bar 1.8s ease-in-out infinite alternate; }
+.ecosystem-bars i:nth-child(2n) { height:65%; animation-delay:-.5s; }.ecosystem-bars i:nth-child(3n) { height:95%; animation-delay:-1s; }.ecosystem-bars i:nth-child(5n) { height:48%; animation-delay:-1.35s; }
+.board-title-block>p { margin-top:10px; }
+
+.board-toolbar-meta { display:flex; align-items:center; gap:18px; }
+.trend-range { display:flex; padding:3px; border:1px solid #dfe5df; border-radius:999px; background:rgba(255,255,255,.72); }
+.trend-range button { min-width:39px; height:27px; padding:0 8px; border:0; border-radius:999px; background:transparent; color:#839087; font:650 10px var(--font-geist-mono); cursor:pointer; transition:background .18s ease,color .18s ease; }
+.trend-range button.active { background:#dff1cf; color:#365b40; }
+.board-trend { min-width:0; }
+.trend-cell { min-width:128px; display:grid; grid-template-columns:minmax(72px,1fr) auto; gap:8px; align-items:center; color:#4e8b5c; }
+.trend-cell.falling { color:#b85d54; }
+.trend-canvas { width:100%; height:40px; display:block; }
+.trend-cell>b { white-space:nowrap; font:700 12px var(--font-geist-mono); }
+.trend-cell small { color:#89948c; font-size:9px; font-weight:600; }
+.trend-pending { min-width:116px; display:flex; align-items:center; gap:9px; color:#929c95; font:600 10px var(--font-geist-mono); }
+.trend-pending i { width:70px; border-top:1px dashed #cbd4cc; }
+
+@keyframes ecosystem-scan { 0% { left:-2px; opacity:0; } 10%,90% { opacity:.7; } 100% { left:100%; opacity:0; } }
+@keyframes ecosystem-glow { 0%,100% { transform:translateX(-15%) skewX(-16deg); opacity:.25; } 50% { transform:translateX(210%) skewX(-16deg); opacity:.7; } }
+@keyframes ecosystem-dot { 0%,100% { transform:scale(.75); opacity:.35; } 50% { transform:scale(1.35); opacity:1; } }
+@keyframes ecosystem-bar { from { transform:scaleY(.45); opacity:.45; } to { transform:scaleY(1); opacity:1; } }
+
+@media (max-width:860px) {
+  .home-board-intro { min-height:310px; padding-top:28px; }
+  .home-board-row>.board-trend { display:none; }
+}
+
+@media (max-width:560px) {
+  .ecosystem-wordmark { min-height:104px; padding:16px 18px; }
+  .ecosystem-wordmark h1 span { font-size:30px; }
+  .ecosystem-dots { right:16px; width:74px; gap:7px; }
+  .ecosystem-bars { right:16px; bottom:15px; }
+  .board-toolbar-meta { width:100%; justify-content:space-between; }
+}
+
+@media (prefers-reduced-motion:reduce) {
+  .ecosystem-scan,.ecosystem-wordmark::after,.ecosystem-dots i,.ecosystem-bars i { animation:none!important; }
+}

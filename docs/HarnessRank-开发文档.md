@@ -894,6 +894,7 @@ id
 plugin_id
 
 date
+captured_at
 
 stars
 forks
@@ -903,7 +904,7 @@ harness_score
 momentum_score
 ```
 
-每天保存一次。
+每小时保存一次。`captured_at` 按 UTC 整点去重，用于首页展示真实的 24 小时与 7 天 Star 趋势折线。
 
 用于计算：
 
@@ -1145,7 +1146,7 @@ GITHUB_TOKEN
 ## GitHub 数据
 
 ```text
-每 6 小时
+每小时一次
 ```
 
 ---
@@ -1153,7 +1154,7 @@ GITHUB_TOKEN
 ## Snapshot
 
 ```text
-每天一次
+每小时一次
 ```
 
 ---
@@ -1161,7 +1162,7 @@ GITHUB_TOKEN
 ## Ranking
 
 ```text
-每天一次
+每小时一次
 ```
 
 ---
@@ -1332,7 +1333,7 @@ License
 - [ ] Plugin Detail
 - [ ] Harness Score
 - [ ] Harness Momentum
-- [ ] Daily Snapshot
+- [x] Hourly Snapshot
 - [ ] README AI Summary
 - [ ] Plugin Search
 - [ ] Submit Plugin
@@ -1368,8 +1369,8 @@ License
 - [ ] Plugin Compare
 - [ ] Compatibility Test
 - [ ] Compatibility History
-- [ ] Star History Chart
-- [ ] Growth Chart
+- [x] Star History Chart
+- [x] Growth Chart
 - [ ] Category Ranking
 - [ ] Similar Plugins
 - [ ] AI Recommendation

@@ -17,9 +17,14 @@ export default async function Home() {
     <main className="home-board">
       <header className="home-board-intro">
         <div className="board-title-block">
-          <span className="board-kicker"><i /> <I18nText zh={`GitHub 实时数据 · Top ${plugins.length}`} en={`Live GitHub data · Top ${plugins.length}`} /></span>
-          <h1 id="leaderboard-title"><I18nText zh="插件排行榜。" en="Plugin leaderboard." /></h1>
-          <p><I18nText zh="Stars 直接来自 GitHub，每 6 小时刷新。" en="Stars come directly from GitHub and refresh every 6 hours." /></p>
+          <span className="board-kicker"><i /> <I18nText zh={`GitHub 实时生态 · Top ${plugins.length}`} en={`Live GitHub ecosystem · Top ${plugins.length}`} /></span>
+          <div className="ecosystem-wordmark">
+            <span className="ecosystem-scan" aria-hidden="true" />
+            <span className="ecosystem-dots" aria-hidden="true">{Array.from({ length: 18 }, (_, index) => <i key={index} />)}</span>
+            <h1 id="leaderboard-title"><span>DeepSeek Harness</span><strong>Plugin</strong></h1>
+            <span className="ecosystem-bars" aria-hidden="true">{Array.from({ length: 12 }, (_, index) => <i key={index} />)}</span>
+          </div>
+          <p><I18nText zh="真实 Stars 与小时级趋势，每小时刷新一次。" en="Real stars and hourly trend signals, refreshed every hour." /></p>
         </div>
         <DynamicTopic topics={topics} repositoryCount={stats.repositories} />
       </header>

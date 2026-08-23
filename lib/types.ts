@@ -6,6 +6,11 @@ export const CATEGORIES = [
 export type Category = (typeof CATEGORIES)[number];
 export type CompatibilityStatus = 'passed' | 'failed' | 'unknown' | 'previous';
 
+export type StarHistoryPoint = {
+  capturedAt: string;
+  stars: number;
+};
+
 export type Plugin = {
   id: string;
   githubId: number;
@@ -18,6 +23,7 @@ export type Plugin = {
   category: Category;
   url: string;
   stars: number;
+  starHistory: StarHistoryPoint[];
   forks: number;
   openIssues: number;
   language: string | null;

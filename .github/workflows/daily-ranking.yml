@@ -29,6 +29,4 @@ jobs:
           node-version: 22
           cache: npm
       - run: npm ci
-      - run: npm run snapshot
-      - run: npm run ranking
       - run: npm run summary
