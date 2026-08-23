@@ -1,0 +1,55 @@
+export const CATEGORIES = [
+  'Coding', 'Vision', 'Workflow', 'Memory', 'Agent', 'Browser',
+  'Research', 'UI', 'Tools', 'Models', 'Other',
+] as const;
+
+export type Category = (typeof CATEGORIES)[number];
+export type CompatibilityStatus = 'passed' | 'failed' | 'unknown' | 'previous';
+
+export type Plugin = {
+  id: string;
+  githubId: number;
+  name: string;
+  slug: string;
+  fullName: string;
+  owner: string;
+  description: string;
+  category: Category;
+  url: string;
+  stars: number;
+  forks: number;
+  openIssues: number;
+  language: string | null;
+  license: string | null;
+  topics: string[];
+  createdAt: string;
+  updatedAt: string;
+  pushedAt: string;
+  pluginDetectedAt: string;
+  installCommand: string | null;
+  compatibilityStatus: CompatibilityStatus;
+  harnessVersion: string | null;
+  lastVerifiedAt: string | null;
+  harnessScore: number;
+  momentumScore: number;
+  growth7d: number;
+  growth30d: number;
+  documentationScore: number;
+  communityScore: number;
+  completenessScore: number;
+  securityScore: number;
+  summary: string | null;
+  features: string[];
+  pros: string[];
+  cons: string[];
+  targetUsers: string | null;
+};
+
+export type PluginSort = 'score' | 'momentum' | 'stars' | 'growth7d' | 'growth30d' | 'updated' | 'newest';
+
+export type PlatformStats = {
+  plugins: number;
+  repositories: number;
+  verified: number;
+  active: number;
+};
