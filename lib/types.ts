@@ -14,6 +14,7 @@ export type Plugin = {
   fullName: string;
   owner: string;
   description: string;
+  descriptionZh?: string;
   category: Category;
   url: string;
   stars: number;
@@ -39,10 +40,15 @@ export type Plugin = {
   completenessScore: number;
   securityScore: number;
   summary: string | null;
+  summaryZh?: string | null;
   features: string[];
+  featuresZh?: string[];
   pros: string[];
+  prosZh?: string[];
   cons: string[];
+  consZh?: string[];
   targetUsers: string | null;
+  targetUsersZh?: string | null;
 };
 
 export type PluginSort = 'score' | 'momentum' | 'stars' | 'growth7d' | 'growth30d' | 'updated' | 'newest';

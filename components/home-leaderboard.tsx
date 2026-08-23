@@ -3,21 +3,24 @@
 import { useMemo, useState } from 'react';
 import type { Plugin } from '@/lib/types';
 import { daysAgo, formatNumber, sortPlugins } from '@/lib/utils';
+import { useLanguage } from '@/components/language-provider';
+import { categoryLabel } from '@/lib/i18n';
 
 const views = [
-  { id: 'momentum', label: 'Trending' },
-  { id: 'score', label: 'Top rated' },
-  { id: 'stars', label: 'Most starred' },
+  { id: 'momentum', zh: '趋势热门', en: 'Trending' },
+  { id: 'score', zh: '综合评分', en: 'Top rated' },
+  { id: 'stars', zh: '最多收藏', en: 'Most starred' },
 ] as const;
 
 export function HomeLeaderboard({ plugins }: { plugins: Plugin[] }) {
   const [view, setView] = useState<(typeof views)[number]['id']>('momentum');
+  const { language } = useLanguage();
   const ranked = useMemo(() => sortPlugins(plugins, view), [plugins, view]);
 
   return (
     <section className="home-board-list" aria-labelledby="leaderboard-title">
       <div className="board-toolbar">
-        <div className="board-tabs" aria-label="Sort leaderboard">
+        <div className="board-tabs" aria-label={language === 'zh' ? '排行榜排序' : 'Sort leaderboard'}>
           {views.map((item) => (
             <button
               className={view === item.id ? 'active' : ''}
@@ -26,16 +29,16 @@ export function HomeLeaderboard({ plugins }: { plugins: Plugin[] }) {
               type="button"
               aria-pressed={view === item.id}
             >
-              {item.label}
+              {language === 'zh' ? item.zh : item.en}
             </button>
           ))}
         </div>
-        <span className="board-count"><i /> {ranked.length} repositories</span>
+        <span className="board-count"><i /> {ranked.length} {language === 'zh' ? '个仓库' : 'repositories'}</span>
       </div>
 
       <div className="home-board-table">
         <div className="home-board-head" aria-hidden="true">
-          <span>Rank / Repository</span><span>Category</span><span>Score</span><span>Momentum</span><span>Stars</span><span>Updated</span><span>GitHub</span>
+          <span>{language === 'zh' ? '排名 / 仓库' : 'Rank / Repository'}</span><span>{language === 'zh' ? '类别' : 'Category'}</span><span>{language === 'zh' ? '评分' : 'Score'}</span><span>{language === 'zh' ? '热度' : 'Momentum'}</span><span>Stars</span><span>{language === 'zh' ? '更新' : 'Updated'}</span><span>GitHub</span>
         </div>
         <div className="home-board-rows" key={view}>
           {ranked.map((plugin, index) => (
@@ -45,19 +48,19 @@ export function HomeLeaderboard({ plugins }: { plugins: Plugin[] }) {
               key={plugin.id}
               target="_blank"
               rel="noreferrer"
-              aria-label={`Open ${plugin.fullName} on GitHub`}
+              aria-label={language === 'zh' ? `在 GitHub 打开 ${plugin.fullName}` : `Open ${plugin.fullName} on GitHub`}
               style={{ animationDelay: `${Math.min(index * 32, 260)}ms` }}
             >
               <span className="board-repository">
                 <b className={index < 3 ? 'rank-leading' : ''}>{String(index + 1).padStart(2, '0')}</b>
-                <span><strong>{plugin.name}</strong><small>{plugin.fullName}</small><em>{plugin.description}</em></span>
+                <span><strong>{plugin.name}</strong><small>{plugin.fullName}</small><em>{language === 'zh' ? plugin.descriptionZh || plugin.description : plugin.description}</em></span>
               </span>
-              <span className="board-category"><i />{plugin.category}</span>
+              <span className="board-category"><i />{categoryLabel(plugin.category, language)}</span>
               <strong className="board-score">{plugin.harnessScore}</strong>
               <span className="board-momentum"><i style={{ width: `${Math.max(12, plugin.momentumScore)}%` }} /><b>{plugin.momentumScore}</b></span>
               <span className="board-stars">★ {formatNumber(plugin.stars)}</span>
-              <span className="board-updated">{daysAgo(plugin.pushedAt)}</span>
-              <span className="board-github">Open <b aria-hidden="true">↗</b></span>
+              <span className="board-updated">{daysAgo(plugin.pushedAt, language)}</span>
+              <span className="board-github">{language === 'zh' ? '打开' : 'Open'} <b aria-hidden="true">↗</b></span>
             </a>
           ))}
         </div>

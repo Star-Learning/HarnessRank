@@ -325,6 +325,9 @@ h1 em { color:#3f7d5e; }
 .brand-mark { width:34px; height:34px; font-size:16px; }
 .desktop-nav { gap:36px; font-size:15px; }
 .github-link { padding:10px 15px; font-size:13px; }
+.language-switch { display:flex; padding:3px; border:1px solid #dfe5df; border-radius:999px; background:rgba(255,255,255,.72); }
+.language-switch button { min-width:32px; height:27px; padding:0 7px; border:0; border-radius:999px; background:transparent; color:#7a857e; font:650 10px var(--font-geist-mono); cursor:pointer; }
+.language-switch button.active { background:#26342b; color:#fff; }
 
 .home-board { width:min(100%,1480px); min-height:calc(100vh - 76px); margin:0 auto; padding:0 clamp(22px,4vw,58px) 100px; }
 .home-board-intro { min-height:300px; padding:68px 0 50px; display:grid; grid-template-columns:minmax(0,1.3fr) minmax(340px,.7fr); gap:70px; align-items:end; border-bottom:1px solid #dce2dc; }
@@ -386,7 +389,7 @@ h1 em { color:#3f7d5e; }
 }
 
 @media (max-width:560px) {
-  .site-header { height:68px; padding-inline:16px; }.brand { font-size:16px; }.brand-mark { width:32px; height:32px; }
+  .site-header { height:68px; padding-inline:16px; }.brand { font-size:16px; }.brand-mark { width:32px; height:32px; }.language-switch button { min-width:29px; padding-inline:5px; }
   .home-board { padding:0 12px 70px; }
   .home-board-intro { min-height:310px; padding:46px 6px 38px; }
   .board-kicker { font-size:10px; }

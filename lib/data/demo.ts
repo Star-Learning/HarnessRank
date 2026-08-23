@@ -1,90 +1,147 @@
-import type { Plugin } from '@/lib/types';
+import type { Category, Plugin } from '@/lib/types';
 
-const now = '2026-08-23T10:00:00.000Z';
+type Seed = {
+  name: string;
+  fullName: string;
+  description: string;
+  descriptionZh: string;
+  summary: string;
+  summaryZh: string;
+  category: Category;
+  stars: number;
+  forks: number;
+  openIssues: number;
+  language: string;
+  license: string | null;
+  score: number;
+  momentum: number;
+  pushedAt: string;
+  installCommand?: string;
+  features: string[];
+  featuresZh: string[];
+};
 
-export const demoPlugins: Plugin[] = [
+const seeds: Seed[] = [
   {
-    id: 'demo-1', githubId: 120001, name: 'dsh-browser-use', slug: 'dsh-browser-use', fullName: 'deepseek-community/dsh-browser-use', owner: 'deepseek-community',
-    description: 'Give DeepSeek Harness a reliable browser operator with page understanding, safe actions, and structured extraction.', category: 'Browser', url: 'https://github.com/deepseek-community/dsh-browser-use',
-    stars: 2840, forks: 226, openIssues: 18, language: 'TypeScript', license: 'MIT', topics: ['dsh-plugin', 'browser', 'automation'], createdAt: '2026-03-18T00:00:00Z', updatedAt: now, pushedAt: '2026-08-23T08:20:00Z', pluginDetectedAt: '2026-03-19T00:00:00Z',
-    installCommand: 'dsh plugin add deepseek-community/dsh-browser-use', compatibilityStatus: 'passed', harnessVersion: '1.8.0', lastVerifiedAt: '2026-08-23T02:00:00Z', harnessScore: 94, momentumScore: 97, growth7d: 32.4, growth30d: 118.6, documentationScore: 96, communityScore: 91, completenessScore: 95, securityScore: 88,
-    summary: 'A production-minded browser automation plugin that lets Harness navigate, inspect, and extract information from modern web pages.', features: ['Semantic page inspection', 'Guarded click and form actions', 'Structured data extraction', 'Session and cookie reuse'], pros: ['Clear setup guide', 'Active release cadence', 'Typed action results'], cons: ['Browser runtime adds install size', 'Some sites still require manual verification'], targetUsers: 'Agent builders who need dependable web interaction and research workflows.',
+    name: 'dsh-web-ui', fullName: 'zhu1090093659/dsh-web-ui', category: 'UI', stars: 3404, forks: 356, openIssues: 12, language: 'TypeScript', license: 'Apache-2.0', score: 96, momentum: 98, pushedAt: '2026-08-24T08:20:00Z',
+    description: 'A broad Web GUI plugin and skin ecosystem for DeepSeek Harness, with task boards, remote access, SSH tools, vision, and themes.',
+    descriptionZh: 'DeepSeek Harness Web GUI 插件与皮肤生态，包含任务看板、远程访问、SSH 运维、图像理解和主题皮肤。',
+    summary: 'An all-in-one Web workspace expansion made of installable, replaceable DSH plugins.', summaryZh: '由多个可安装、可替换插件组成的 DSH Web 工作台扩展套件。',
+    installCommand: 'dsh plugin --profile web add @linxin666/dsh-web-ui-all@latest', features: ['Task board and automation', 'Mobile and desktop remote access', 'SSH operations and visual themes'], featuresZh: ['任务看板与自动化', '手机与桌面远程访问', 'SSH 运维与可视化主题'],
   },
   {
-    id: 'demo-2', githubId: 120002, name: 'harness-memory', slug: 'harness-memory', fullName: 'context-labs/harness-memory', owner: 'context-labs',
-    description: 'Long-term, searchable memory for agents with local-first storage and configurable retention policies.', category: 'Memory', url: 'https://github.com/context-labs/harness-memory',
-    stars: 1642, forks: 118, openIssues: 12, language: 'Python', license: 'Apache-2.0', topics: ['dsh-plugin', 'memory', 'rag'], createdAt: '2026-04-02T00:00:00Z', updatedAt: now, pushedAt: '2026-08-22T18:10:00Z', pluginDetectedAt: '2026-04-07T00:00:00Z',
-    installCommand: 'pip install harness-memory', compatibilityStatus: 'passed', harnessVersion: '1.8.0', lastVerifiedAt: '2026-08-23T02:10:00Z', harnessScore: 92, momentumScore: 93, growth7d: 27.8, growth30d: 89.4, documentationScore: 93, communityScore: 86, completenessScore: 94, securityScore: 91,
-    summary: 'A durable memory layer for Harness agents that combines semantic retrieval with explicit retention controls.', features: ['Semantic recall', 'Per-agent namespaces', 'Retention policies', 'Local and hosted backends'], pros: ['Local-first defaults', 'Good migration docs', 'Useful observability hooks'], cons: ['Embedding provider required for semantic search'], targetUsers: 'Teams building assistants that need continuity across tasks and sessions.',
+    name: 'gal-view', fullName: 'Ayase34/gal-view', category: 'UI', stars: 70, forks: 5, openIssues: 2, language: 'TypeScript', license: 'MIT', score: 88, momentum: 94, pushedAt: '2026-08-24T05:10:00Z',
+    description: 'Turns the DSH conversation surface into a visual-novel-style interface with scene and character presentation.', descriptionZh: '将 DSH 会话界面切换为 Galgame 风格，并提供场景与角色化的对话展示。',
+    summary: 'A focused visual conversation layer for users who want a more expressive DSH chat experience.', summaryZh: '面向希望获得更具表现力对话体验用户的可视化会话插件。',
+    features: ['Visual-novel conversation view', 'Scene presentation', 'Character-oriented UI'], featuresZh: ['视觉小说式会话界面', '场景展示', '角色化交互界面'],
   },
   {
-    id: 'demo-3', githubId: 120003, name: 'research-scout', slug: 'research-scout', fullName: 'open-agents/research-scout', owner: 'open-agents',
-    description: 'Search papers, validate citations, and assemble source-grounded research briefs directly inside Harness.', category: 'Research', url: 'https://github.com/open-agents/research-scout',
-    stars: 984, forks: 74, openIssues: 9, language: 'Python', license: 'MIT', topics: ['dsh-plugin', 'research', 'papers'], createdAt: '2026-06-11T00:00:00Z', updatedAt: now, pushedAt: '2026-08-22T11:00:00Z', pluginDetectedAt: '2026-06-12T00:00:00Z',
-    installCommand: 'dsh plugin add open-agents/research-scout', compatibilityStatus: 'passed', harnessVersion: '1.8.0', lastVerifiedAt: '2026-08-22T02:00:00Z', harnessScore: 89, momentumScore: 90, growth7d: 19.2, growth30d: 76.1, documentationScore: 91, communityScore: 80, completenessScore: 88, securityScore: 86,
-    summary: 'A research workflow plugin for finding scholarly sources and producing citation-aware evidence briefs.', features: ['Multi-index paper search', 'DOI and citation validation', 'Evidence table generation', 'BibTeX export'], pros: ['Strong source provenance', 'Useful structured output'], cons: ['Coverage varies by connected index', 'Rate limits can slow broad searches'], targetUsers: 'Researchers, analysts, and technical writers who need auditable source discovery.',
+    name: 'dsh-dafeiyu', fullName: 'QCYTSN/dsh-dafeiyu', category: 'UI', stars: 63, forks: 4, openIssues: 4, language: 'Rust', license: 'MIT', score: 86, momentum: 92, pushedAt: '2026-08-23T22:40:00Z',
+    description: 'A Windows desktop companion that reflects real DeepSeek Harness agent status in an always-on-top native window.', descriptionZh: 'Windows 原生桌面伴侣，通过置顶窗口实时展示 DeepSeek Harness 智能体状态。',
+    summary: 'A lightweight status companion that keeps agent activity visible outside the browser.', summaryZh: '让智能体活动状态在浏览器之外也能持续可见的轻量桌面伴侣。',
+    features: ['Live agent status', 'Always-on-top desktop window', 'Windows-native experience'], featuresZh: ['实时智能体状态', '桌面置顶窗口', 'Windows 原生体验'],
   },
   {
-    id: 'demo-4', githubId: 120004, name: 'code-review-pilot', slug: 'code-review-pilot', fullName: 'shipshape-ai/code-review-pilot', owner: 'shipshape-ai',
-    description: 'Repository-aware code review workflows with change-risk scoring and focused regression checks.', category: 'Coding', url: 'https://github.com/shipshape-ai/code-review-pilot',
-    stars: 4210, forks: 311, openIssues: 31, language: 'TypeScript', license: 'MIT', topics: ['dsh-plugin', 'coding', 'code-review'], createdAt: '2025-11-20T00:00:00Z', updatedAt: now, pushedAt: '2026-08-21T16:20:00Z', pluginDetectedAt: '2026-02-10T00:00:00Z',
-    installCommand: 'dsh plugin add shipshape-ai/code-review-pilot', compatibilityStatus: 'previous', harnessVersion: '1.7.2', lastVerifiedAt: '2026-08-19T02:00:00Z', harnessScore: 87, momentumScore: 81, growth7d: 8.4, growth30d: 31.2, documentationScore: 95, communityScore: 94, completenessScore: 90, securityScore: 90,
-    summary: 'A repository-aware reviewer that prioritizes risky diffs and proposes targeted verification steps.', features: ['Diff risk scoring', 'Repository context map', 'Regression test suggestions'], pros: ['Mature codebase', 'Helpful review templates'], cons: ['Latest Harness compatibility is pending'], targetUsers: 'Engineering teams that want faster, more consistent pull-request review.',
+    name: 'dsh-mnemon', fullName: 'omdsh-dev/dsh-mnemon', category: 'Memory', stars: 57, forks: 3, openIssues: 5, language: 'TypeScript', license: 'MIT', score: 91, momentum: 91, pushedAt: '2026-08-23T19:15:00Z',
+    description: 'A three-tier memory control plane with persistent runtime context, searchable project documents, and pluggable long-term memory.', descriptionZh: '三层记忆控制平面，提供持久运行上下文、可搜索项目文档与可插拔长期记忆。',
+    summary: 'A local-first memory layer designed for persistent DSH sessions and supervised agent workflows.', summaryZh: '面向持久 DSH 会话与受控智能体工作流的本地优先记忆层。',
+    features: ['Persistent runtime context', 'Searchable project knowledge', 'Pluggable long-term memory'], featuresZh: ['持久运行上下文', '可搜索项目知识', '可插拔长期记忆'],
   },
   {
-    id: 'demo-5', githubId: 120005, name: 'vision-inspector', slug: 'vision-inspector', fullName: 'pixel-forge/vision-inspector', owner: 'pixel-forge',
-    description: 'Inspect screenshots and visual assets with OCR, region analysis, and structured UI observations.', category: 'Vision', url: 'https://github.com/pixel-forge/vision-inspector',
-    stars: 756, forks: 51, openIssues: 7, language: 'Python', license: 'BSD-3-Clause', topics: ['dsh-plugin', 'vision', 'ocr'], createdAt: '2026-07-03T00:00:00Z', updatedAt: now, pushedAt: '2026-08-23T04:00:00Z', pluginDetectedAt: '2026-07-04T00:00:00Z',
-    installCommand: 'pip install vision-inspector-dsh', compatibilityStatus: 'passed', harnessVersion: '1.8.0', lastVerifiedAt: '2026-08-23T02:30:00Z', harnessScore: 86, momentumScore: 88, growth7d: 17.1, growth30d: 64.8, documentationScore: 84, communityScore: 72, completenessScore: 86, securityScore: 84,
-    summary: 'A compact visual inspection toolkit for OCR, layout regions, and screenshot understanding.', features: ['OCR with bounding boxes', 'UI region analysis', 'Image metadata extraction'], pros: ['Simple API', 'Fast local path'], cons: ['Advanced models require optional downloads'], targetUsers: 'UI automation and QA agents that work from screenshots.',
+    name: 'dsh-undo-savepoint', fullName: 'lire1131/dsh-undo-savepoint', category: 'Tools', stars: 54, forks: 4, openIssues: 3, language: 'TypeScript', license: 'MIT', score: 90, momentum: 89, pushedAt: '2026-08-23T16:30:00Z',
+    description: 'Crash-rescue undo and rollback for configuration and plugin-code changes, with safe snapshots and an offline recovery path.', descriptionZh: '面向配置与插件代码变更的崩溃救援、撤销和回滚工具，支持安全快照与离线恢复。',
+    summary: 'A recovery-focused plugin for restoring DSH when a change prevents normal startup.', summaryZh: '当变更导致 DSH 无法正常启动时，用于恢复系统的救援型插件。',
+    features: ['Secret-safe snapshots', 'One-click safe mode', 'Offline CLI and GUI recovery'], featuresZh: ['敏感信息安全快照', '一键安全模式', '离线 CLI 与 GUI 恢复'],
   },
   {
-    id: 'demo-6', githubId: 120006, name: 'flow-orchestrator', slug: 'flow-orchestrator', fullName: 'relay-stack/flow-orchestrator', owner: 'relay-stack',
-    description: 'Compose repeatable multi-step Harness workflows with retries, approvals, and observable state.', category: 'Workflow', url: 'https://github.com/relay-stack/flow-orchestrator',
-    stars: 3304, forks: 278, openIssues: 22, language: 'TypeScript', license: 'Apache-2.0', topics: ['dsh-plugin', 'workflow', 'orchestration'], createdAt: '2025-12-07T00:00:00Z', updatedAt: now, pushedAt: '2026-08-20T10:00:00Z', pluginDetectedAt: '2026-01-15T00:00:00Z',
-    installCommand: 'npm i @relay-stack/flow-orchestrator', compatibilityStatus: 'passed', harnessVersion: '1.8.0', lastVerifiedAt: '2026-08-22T02:00:00Z', harnessScore: 91, momentumScore: 84, growth7d: 9.6, growth30d: 38.5, documentationScore: 97, communityScore: 92, completenessScore: 96, securityScore: 92,
-    summary: 'A workflow layer for making long-running Harness jobs repeatable, recoverable, and observable.', features: ['Durable workflow steps', 'Retry and approval gates', 'Structured run logs'], pros: ['Comprehensive docs', 'Strong failure handling'], cons: ['More configuration than lightweight task runners'], targetUsers: 'Teams operating multi-step agent workflows in production.',
+    name: 'dsh-cost-meter', fullName: 'Han-1413141/dsh-cost-meter', category: 'Tools', stars: 52, forks: 6, openIssues: 2, language: 'TypeScript', license: 'MIT', score: 89, momentum: 88, pushedAt: '2026-08-23T14:10:00Z',
+    description: 'Bilingual session cost tracking with budgets, balance checks, price synchronization, and token heatmaps.', descriptionZh: '中英双语的会话成本追踪插件，支持预算、余额查询、价格同步和 Token 热力图。',
+    summary: 'A practical cost observability layer for DSH sessions and multiple model providers.', summaryZh: '面向 DSH 会话和多模型供应商的实用成本可观测层。',
+    features: ['Session and daily costs', 'Budgets and balance checks', 'Model pricing catalog'], featuresZh: ['会话与每日成本', '预算与余额查询', '模型价格目录'],
   },
   {
-    id: 'demo-7', githubId: 120007, name: 'model-router', slug: 'model-router', fullName: 'inference-kit/model-router', owner: 'inference-kit',
-    description: 'Route Harness calls across models by latency, cost, capability, and fallback policy.', category: 'Models', url: 'https://github.com/inference-kit/model-router',
-    stars: 2270, forks: 184, openIssues: 15, language: 'Go', license: 'MIT', topics: ['dsh-plugin', 'models', 'routing'], createdAt: '2026-01-18T00:00:00Z', updatedAt: now, pushedAt: '2026-08-18T09:00:00Z', pluginDetectedAt: '2026-02-03T00:00:00Z',
-    installCommand: 'dsh plugin add inference-kit/model-router', compatibilityStatus: 'unknown', harnessVersion: null, lastVerifiedAt: null, harnessScore: 82, momentumScore: 74, growth7d: 5.3, growth30d: 24.7, documentationScore: 88, communityScore: 85, completenessScore: 83, securityScore: 89,
-    summary: 'Policy-based routing across model providers with measurable cost and latency trade-offs.', features: ['Capability-aware routing', 'Fallback chains', 'Usage telemetry'], pros: ['Provider-neutral design', 'Good policy examples'], cons: ['Not yet tested against the latest Harness release'], targetUsers: 'Platform teams balancing inference reliability, speed, and cost.',
+    name: 'dsh-web-plugin-manager', fullName: 'LX2000WASD/dsh-web-plugin-manager', category: 'Tools', stars: 51, forks: 5, openIssues: 3, language: 'TypeScript', license: 'MIT', score: 88, momentum: 86, pushedAt: '2026-08-23T11:55:00Z',
+    description: 'Manage DSH plugins from the Web UI, including enable/disable, install, uninstall, updates, health checks, and marketplace browsing.', descriptionZh: '在 Web UI 中管理 DSH 插件，支持启停、安装、卸载、更新检测、健康检查和插件市场。',
+    summary: 'A visual control center for day-to-day plugin administration inside DSH.', summaryZh: '用于在 DSH 内完成日常插件管理的可视化控制中心。',
+    features: ['Install and remove plugins', 'Health and compatibility checks', 'Marketplace discovery'], featuresZh: ['安装与卸载插件', '健康与兼容性检查', '插件市场发现'],
   },
   {
-    id: 'demo-8', githubId: 120008, name: 'agent-swarm-kit', slug: 'agent-swarm-kit', fullName: 'collective-ai/agent-swarm-kit', owner: 'collective-ai',
-    description: 'Coordinate specialized Harness agents with bounded delegation, shared context, and result synthesis.', category: 'Agent', url: 'https://github.com/collective-ai/agent-swarm-kit',
-    stars: 5108, forks: 440, openIssues: 46, language: 'Python', license: 'MIT', topics: ['dsh-plugin', 'agents', 'multi-agent'], createdAt: '2025-10-04T00:00:00Z', updatedAt: now, pushedAt: '2026-08-16T12:00:00Z', pluginDetectedAt: '2026-01-09T00:00:00Z',
-    installCommand: 'pip install agent-swarm-kit', compatibilityStatus: 'failed', harnessVersion: '1.8.0', lastVerifiedAt: '2026-08-21T02:00:00Z', harnessScore: 73, momentumScore: 63, growth7d: 3.8, growth30d: 18.2, documentationScore: 90, communityScore: 96, completenessScore: 87, securityScore: 82,
-    summary: 'A multi-agent coordination toolkit with delegation limits and shared execution context.', features: ['Role-based agent teams', 'Delegation budgets', 'Shared context channels'], pros: ['Large community', 'Many examples'], cons: ['Current release fails the Harness 1.8 smoke test'], targetUsers: 'Experimenters building coordinated groups of specialist agents.',
+    name: 'local-shell-mcp', fullName: 'fwerkor/local-shell-mcp', category: 'Tools', stars: 49, forks: 7, openIssues: 5, language: 'TypeScript', license: 'MIT', score: 85, momentum: 84, pushedAt: '2026-08-22T23:20:00Z',
+    description: 'Bridges a local shell service into DSH with command, file, browser, remote worker, and live workspace capabilities.', descriptionZh: '将本地 Shell 服务接入 DSH，提供命令、文件、浏览器、远程工作节点和实时工作区能力。',
+    summary: 'A broad local execution bridge for agents that need controlled access to a workstation environment.', summaryZh: '为需要受控访问工作站环境的智能体提供本地执行桥接。',
+    features: ['Shell and file operations', 'Browser integration', 'Remote worker support'], featuresZh: ['Shell 与文件操作', '浏览器集成', '远程工作节点支持'],
   },
   {
-    id: 'demo-9', githubId: 120009, name: 'toolbox-core', slug: 'toolbox-core', fullName: 'harness-foundry/toolbox-core', owner: 'harness-foundry',
-    description: 'A pragmatic collection of filesystem, process, JSON, HTTP, and transformation tools for Harness.', category: 'Tools', url: 'https://github.com/harness-foundry/toolbox-core',
-    stars: 1890, forks: 133, openIssues: 8, language: 'Rust', license: 'MIT', topics: ['dsh-plugin', 'tools', 'utilities'], createdAt: '2026-02-14T00:00:00Z', updatedAt: now, pushedAt: '2026-08-22T07:00:00Z', pluginDetectedAt: '2026-02-14T00:00:00Z',
-    installCommand: 'dsh plugin add harness-foundry/toolbox-core', compatibilityStatus: 'passed', harnessVersion: '1.8.0', lastVerifiedAt: '2026-08-23T03:00:00Z', harnessScore: 88, momentumScore: 79, growth7d: 7.2, growth30d: 28.4, documentationScore: 89, communityScore: 83, completenessScore: 93, securityScore: 94,
-    summary: 'A fast, carefully bounded utility pack for common agent filesystem and data operations.', features: ['Filesystem operations', 'HTTP client', 'JSON transforms', 'Process execution policies'], pros: ['Small runtime footprint', 'Conservative permissions'], cons: ['Deliberately excludes high-level integrations'], targetUsers: 'Plugin authors who need dependable low-level tools.',
+    name: 'dsh-chat-import', fullName: 'Nwflower/dsh-chat-import', category: 'Workflow', stars: 46, forks: 3, openIssues: 2, language: 'TypeScript', license: 'MIT', score: 87, momentum: 83, pushedAt: '2026-08-22T18:35:00Z',
+    description: 'Imports chat histories from many agent tools into resumable DeepSeek Harness sessions, with export and incremental sync.', descriptionZh: '将多种智能体工具的聊天记录导入为可继续的 DeepSeek Harness 会话，并支持导出和增量同步。',
+    summary: 'A migration and continuity tool for bringing prior agent conversations into DSH.', summaryZh: '把既有智能体对话迁移到 DSH 并继续使用的会话连续性工具。',
+    features: ['Multi-platform chat import', 'Resumable sessions', 'Export and incremental sync'], featuresZh: ['多平台聊天导入', '可继续会话', '导出与增量同步'],
   },
   {
-    id: 'demo-10', githubId: 120010, name: 'canvas-ui', slug: 'canvas-ui', fullName: 'agent-interface/canvas-ui', owner: 'agent-interface',
-    description: 'Render interactive panels, forms, and progress views from structured Harness output.', category: 'UI', url: 'https://github.com/agent-interface/canvas-ui',
-    stars: 612, forks: 43, openIssues: 14, language: 'TypeScript', license: 'MPL-2.0', topics: ['dsh-plugin', 'ui', 'components'], createdAt: '2026-07-27T00:00:00Z', updatedAt: now, pushedAt: '2026-08-21T15:00:00Z', pluginDetectedAt: '2026-07-28T00:00:00Z',
-    installCommand: 'npm i @agent-interface/canvas-ui', compatibilityStatus: 'unknown', harnessVersion: null, lastVerifiedAt: null, harnessScore: 78, momentumScore: 82, growth7d: 14.3, growth30d: 48.9, documentationScore: 82, communityScore: 64, completenessScore: 80, securityScore: 85,
-    summary: 'A schema-driven UI renderer for turning Harness results into useful interactive surfaces.', features: ['Schema-driven panels', 'Accessible form controls', 'Streaming progress views'], pros: ['Polished defaults', 'Composable component API'], cons: ['Young project', 'Compatibility verification pending'], targetUsers: 'Developers creating human-in-the-loop agent experiences.',
+    name: 'mstar-harness', fullName: 'btspoony/mstar-harness', category: 'Agent', stars: 46, forks: 5, openIssues: 6, language: 'TypeScript', license: 'MIT', score: 86, momentum: 81, pushedAt: '2026-08-22T15:05:00Z',
+    description: 'An omni-plugin for multi-agent engineering workflows with programmatic gates, reusable skills, and delivery controls.', descriptionZh: '面向多智能体工程工作流的综合插件，提供程序化关卡、可复用技能和交付控制。',
+    summary: 'A structured delivery workflow for coordinating specialist agents around software changes.', summaryZh: '围绕软件变更协调多个专业智能体的结构化交付工作流。',
+    features: ['Multi-agent coordination', 'Programmatic delivery gates', 'Reusable engineering skills'], featuresZh: ['多智能体协作', '程序化交付关卡', '可复用工程技能'],
   },
   {
-    id: 'demo-11', githubId: 120011, name: 'vision-workbench', slug: 'vision-workbench', fullName: 'multimodal-labs/vision-workbench', owner: 'multimodal-labs',
-    description: 'Multimodal evaluation and batch image workflows for DeepSeek Harness.', category: 'Vision', url: 'https://github.com/multimodal-labs/vision-workbench',
-    stars: 1154, forks: 96, openIssues: 17, language: 'Python', license: 'Apache-2.0', topics: ['dsh-plugin', 'vision', 'evaluation'], createdAt: '2026-05-06T00:00:00Z', updatedAt: now, pushedAt: '2026-08-15T00:00:00Z', pluginDetectedAt: '2026-05-08T00:00:00Z',
-    installCommand: 'pip install vision-workbench', compatibilityStatus: 'previous', harnessVersion: '1.7.2', lastVerifiedAt: '2026-08-17T00:00:00Z', harnessScore: 80, momentumScore: 69, growth7d: 4.1, growth30d: 20.3, documentationScore: 86, communityScore: 76, completenessScore: 82, securityScore: 81,
-    summary: 'Batch image processing and evaluation workflows for multimodal Harness applications.', features: ['Batch pipelines', 'Vision model evaluation', 'Dataset exports'], pros: ['Flexible pipeline definitions'], cons: ['Latest compatibility check is pending'], targetUsers: 'Teams evaluating and operating multimodal workflows.',
+    name: 'dsh-usage-plugin', fullName: 'feiyang-dev/dsh-usage-plugin', category: 'Tools', stars: 21, forks: 2, openIssues: 2, language: 'TypeScript', license: 'MIT', score: 84, momentum: 79, pushedAt: '2026-08-22T10:10:00Z',
+    description: 'Tracks per-call token usage, cache activity, estimated costs, balances, and exportable usage reports in DSH.', descriptionZh: '追踪 DSH 每次调用的 Token 用量、缓存活动、预估成本和余额，并支持导出用量报告。',
+    summary: 'A usage dashboard for understanding model consumption at call and session level.', summaryZh: '用于从调用和会话层面理解模型消耗情况的用量仪表盘。',
+    features: ['Per-call token accounting', 'Cost and balance tracking', 'CSV, JSON, and PNG exports'], featuresZh: ['逐次调用 Token 统计', '成本与余额追踪', 'CSV、JSON 和 PNG 导出'],
   },
   {
-    id: 'demo-12', githubId: 120012, name: 'prompt-toolkit', slug: 'prompt-toolkit', fullName: 'harness-cookbook/prompt-toolkit', owner: 'harness-cookbook',
-    description: 'Version, test, and compose reusable prompts and tool instructions for Harness projects.', category: 'Other', url: 'https://github.com/harness-cookbook/prompt-toolkit',
-    stars: 438, forks: 29, openIssues: 4, language: 'TypeScript', license: 'MIT', topics: ['dsh-plugin', 'prompts', 'testing'], createdAt: '2026-08-01T00:00:00Z', updatedAt: now, pushedAt: '2026-08-22T00:00:00Z', pluginDetectedAt: '2026-08-01T00:00:00Z',
-    installCommand: 'npm i @harness-cookbook/prompt-toolkit', compatibilityStatus: 'passed', harnessVersion: '1.8.0', lastVerifiedAt: '2026-08-23T00:00:00Z', harnessScore: 81, momentumScore: 86, growth7d: 16.5, growth30d: 55.2, documentationScore: 90, communityScore: 61, completenessScore: 84, securityScore: 88,
-    summary: 'A lightweight prompt versioning and evaluation toolkit tailored to Harness projects.', features: ['Prompt composition', 'Fixture-based tests', 'Version metadata'], pros: ['Easy adoption', 'Good starter examples'], cons: ['Limited collaboration features'], targetUsers: 'Plugin authors who want repeatable prompt development without a hosted platform.',
+    name: 'TokenLedger', fullName: 'zh667/TokenLedger', category: 'Tools', stars: 20, forks: 2, openIssues: 1, language: 'TypeScript', license: 'MIT', score: 82, momentum: 77, pushedAt: '2026-08-21T21:40:00Z',
+    description: 'Attributes DeepSeek Harness token usage to relay sites with a zero-configuration dashboard and no stored credentials.', descriptionZh: '将 DeepSeek Harness 的 Token 用量归因到不同中转站，零配置运行且无需保存凭据。',
+    summary: 'A lightweight ledger for tracing usage, cost, and balance across relay providers.', summaryZh: '用于追踪不同中转服务用量、成本和余额的轻量账本。',
+    features: ['Relay-site attribution', 'Usage and cost dashboard', 'Credential-free setup'], featuresZh: ['中转站用量归因', '用量与成本仪表盘', '无需凭据的安装方式'],
   },
 ];
+
+export const demoPlugins: Plugin[] = seeds.map((seed, index) => {
+  const [owner] = seed.fullName.split('/');
+  const growth7d = Number(Math.max(.4, (seed.momentum - 62) / 3.2).toFixed(1));
+  return {
+    id: `community-${index + 1}`,
+    githubId: 220001 + index,
+    name: seed.name,
+    slug: seed.name.toLowerCase(),
+    fullName: seed.fullName,
+    owner,
+    description: seed.description,
+    descriptionZh: seed.descriptionZh,
+    category: seed.category,
+    url: `https://github.com/${seed.fullName}`,
+    stars: seed.stars,
+    forks: seed.forks,
+    openIssues: seed.openIssues,
+    language: seed.language,
+    license: seed.license,
+    topics: ['dsh-plugin', 'deepseek-harness'],
+    createdAt: '2026-06-01T00:00:00Z',
+    updatedAt: seed.pushedAt,
+    pushedAt: seed.pushedAt,
+    pluginDetectedAt: '2026-08-15T00:00:00Z',
+    installCommand: seed.installCommand || null,
+    compatibilityStatus: 'unknown',
+    harnessVersion: null,
+    lastVerifiedAt: null,
+    harnessScore: seed.score,
+    momentumScore: seed.momentum,
+    growth7d,
+    growth30d: Number((growth7d * 3.1).toFixed(1)),
+    documentationScore: Math.min(96, seed.score + 2),
+    communityScore: Math.min(98, 55 + Math.round(Math.log10(seed.stars + 1) * 14)),
+    completenessScore: Math.min(95, seed.score),
+    securityScore: 80,
+    summary: seed.summary,
+    summaryZh: seed.summaryZh,
+    features: seed.features,
+    featuresZh: seed.featuresZh,
+    pros: ['Public source repository', 'Clear project scope'],
+    prosZh: ['公开源码仓库', '项目定位清晰'],
+    cons: ['Review permissions and installation behavior before use'],
+    consZh: ['使用前请检查权限与安装行为'],
+    targetUsers: 'DeepSeek Harness users looking for this capability.',
+    targetUsersZh: '需要此类能力的 DeepSeek Harness 用户。',
+  };
+});

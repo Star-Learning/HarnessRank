@@ -4,15 +4,15 @@ export function formatNumber(value: number) {
   return new Intl.NumberFormat('en', { notation: value >= 1000 ? 'compact' : 'standard', maximumFractionDigits: 1 }).format(value);
 }
 
-export function formatDate(value: string | null) {
-  if (!value) return 'Not available';
-  return new Intl.DateTimeFormat('en', { year: 'numeric', month: 'short', day: 'numeric' }).format(new Date(value));
+export function formatDate(value: string | null, language: 'zh' | 'en' = 'en') {
+  if (!value) return language === 'zh' ? '暂无' : 'Not available';
+  return new Intl.DateTimeFormat(language === 'zh' ? 'zh-CN' : 'en', { year: 'numeric', month: 'short', day: 'numeric' }).format(new Date(value));
 }
 
-export function daysAgo(value: string) {
+export function daysAgo(value: string, language: 'zh' | 'en' = 'en') {
   const days = Math.max(0, Math.floor((Date.now() - new Date(value).getTime()) / 86_400_000));
-  if (days === 0) return 'Today';
-  return `${days}d ago`;
+  if (days === 0) return language === 'zh' ? '今天' : 'Today';
+  return language === 'zh' ? `${days} 天前` : `${days}d ago`;
 }
 
 export function compatibilityLabel(status: CompatibilityStatus) {
