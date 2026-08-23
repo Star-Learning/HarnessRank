@@ -7,13 +7,13 @@ import { useLanguage } from '@/components/language-provider';
 import { categoryLabel } from '@/lib/i18n';
 
 const views = [
+  { id: 'stars', zh: 'GitHub Stars', en: 'GitHub Stars' },
   { id: 'momentum', zh: '趋势热门', en: 'Trending' },
   { id: 'score', zh: '综合评分', en: 'Top rated' },
-  { id: 'stars', zh: '最多收藏', en: 'Most starred' },
 ] as const;
 
 export function HomeLeaderboard({ plugins }: { plugins: Plugin[] }) {
-  const [view, setView] = useState<(typeof views)[number]['id']>('momentum');
+  const [view, setView] = useState<(typeof views)[number]['id']>('stars');
   const { language } = useLanguage();
   const ranked = useMemo(() => sortPlugins(plugins, view), [plugins, view]);
 
